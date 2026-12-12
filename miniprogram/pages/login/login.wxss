@@ -1,0 +1,194 @@
+page {
+  background: #f7f3ea;
+}
+
+.login-page {
+  min-height: 100vh;
+  padding: 42rpx 34rpx calc(36rpx + env(safe-area-inset-bottom));
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 82rpx;
+  height: 82rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf2;
+  background: #b8452b;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.brand-copy {
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-kicker {
+  color: #b8452b;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.brand-name {
+  color: #29251f;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.login-intro {
+  margin-top: 50rpx;
+}
+
+.login-title {
+  display: block;
+  color: #29251f;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.login-copy {
+  display: block;
+  margin-top: 12rpx;
+  color: #7e7567;
+  font-size: 24rpx;
+}
+
+.mode-switch {
+  height: 82rpx;
+  margin-top: 36rpx;
+  padding: 6rpx;
+  border: 1rpx solid #ded4c5;
+  border-radius: 11rpx;
+  display: flex;
+  background: #eee7da;
+}
+
+.mode-button {
+  height: 68rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7e7567;
+  font-size: 24rpx;
+  font-weight: 700;
+  flex: 1;
+}
+
+.mode-active {
+  color: #29251f;
+  background: #fffdf8;
+  box-shadow: 0 5rpx 16rpx rgba(68, 52, 34, 0.08);
+}
+
+.login-form {
+  margin-top: 30rpx;
+}
+
+.form-field {
+  margin-bottom: 20rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 9rpx;
+  color: #5f574c;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.field-input {
+  width: 100%;
+  height: 92rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid #d8cdbd;
+  border-radius: 11rpx;
+  background: #fffdf8;
+  font-size: 27rpx;
+}
+
+.field-placeholder {
+  color: #aaa091;
+}
+
+.form-error {
+  margin: 10rpx 0 18rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 8rpx;
+  color: #8f2e1d;
+  background: #f5dfd8;
+  font-size: 22rpx;
+}
+
+.login-submit {
+  margin-top: 12rpx;
+}
+
+.demo-account {
+  width: 100%;
+  min-height: 94rpx;
+  margin-top: 22rpx;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid #d8cdbd;
+  border-radius: 11rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: #fffdf8;
+}
+
+.demo-title {
+  display: block;
+  color: #514a40;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.demo-copy {
+  display: block;
+  margin-top: 4rpx;
+  color: #8a8172;
+  font-family: "DIN Alternate", "Arial Narrow", sans-serif;
+  font-size: 23rpx;
+}
+
+.demo-fill {
+  color: #b8452b;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.guest-browse {
+  width: 100%;
+  min-height: 82rpx;
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #52664b;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.login-note {
+  display: block;
+  padding: 0 24rpx;
+  color: #9a9081;
+  font-size: 19rpx;
+  line-height: 1.6;
+  text-align: center;
+}

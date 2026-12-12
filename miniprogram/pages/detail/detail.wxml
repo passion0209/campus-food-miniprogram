@@ -1,0 +1,147 @@
+<view class="page no-tab detail-page">
+  <view wx:if="{{loading}}" class="detail-loading">
+    <view class="skeleton detail-cover-skeleton"></view>
+    <view class="skeleton detail-line wide"></view>
+    <view class="skeleton detail-line"></view>
+    <view class="skeleton detail-block"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box detail-state">
+    <text class="state-title">店铺暂时无法打开</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:elif="{{shop}}">
+    <view class="detail-hero tone-{{shop.cover_tone}}">
+      <view class="hero-pattern"></view>
+      <view class="hero-topline">
+        <text class="hero-category">{{shop.category}}</text>
+      </view>
+      <view class="hero-content">
+        <text class="hero-glyph">{{shop.glyph}}</text>
+        <view class="hero-copy">
+          <text class="hero-name">{{shop.name}}</text>
+          <text class="hero-meta"><text wx:if="{{shop.hasPrice}}">人均 ¥{{shop.priceLabel}} · </text>距校区 {{shop.distanceLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="title-section">
+      <view class="title-row">
+        <text class="shop-title">{{shop.name}}</text>
+        <view class="recommend-box">
+          <text class="recommend-value">♥ {{shop.recommend_count || 0}}</text>
+          <text class="recommend-label">人推荐</text>
+        </view>
+      </view>
+      <view class="tag-row">
+        <text wx:for="{{shop.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="detail-action" bindtap="openLocation">
+        <icon type="search" size="17" color="#52664b"></icon>
+        <text>地图导航</text>
+      </button>
+      <button class="detail-action {{shop.is_favorite ? 'action-saved' : ''}}" loading="{{favoriteBusy}}" bindtap="toggleFavorite">
+        <text>{{shop.is_favorite ? '♥' : '♡'}}</text>
+        <text>{{shop.is_favorite ? '已收藏' : '收藏'}}</text>
+      </button>
+    </view>
+
+    <view class="info-panel">
+      <button class="info-row" bindtap="copyAddress">
+        <view class="info-label">地址</view>
+        <view class="info-value">{{shop.address}}</view>
+        <text class="copy-label">复制</text>
+      </button>
+      <view class="divider"></view>
+      <view class="info-row">
+        <view class="info-label">预算</view>
+        <view class="info-value">{{shop.hasPrice ? '人均 ¥' + shop.priceLabel + '，推荐错峰到店' : '人均暂未公示，以到店为准'}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">店铺介绍</text>
+      </view>
+      <text class="description">{{shop.description}}</text>
+    </view>
+
+    <view class="section review-section">
+      <view class="section-head">
+        <text class="section-title">同学推荐</text>
+        <text class="muted">{{shop.recommend_count}} 条推荐理由</text>
+      </view>
+
+      <view wx:if="{{recommends.length}}" class="review-list">
+        <view wx:for="{{recommends}}" wx:key="id" class="review-item">
+          <view class="review-head">
+            <view class="review-user">
+              <view class="user-avatar">{{item.initial}}</view>
+              <view>
+                <text class="user-name">{{item.user_name}}</text>
+                <text class="review-date">{{item.dateLabel}}</text>
+              </view>
+            </view>
+            <text class="review-heart">♥ 推荐</text>
+          </view>
+          <text class="review-content">{{item.reason}}</text>
+        </view>
+      </view>
+
+      <view wx:else class="state-box review-empty">
+        <text class="state-title">还没有人推荐</text>
+        <text class="state-copy">吃过之后，写下你的推荐理由，帮更多同学拔草。</text>
+        <button class="state-action" bindtap="openRecommend">写第一条推荐</button>
+      </view>
+    </view>
+
+    <view class="detail-bottom-space"></view>
+  </block>
+</view>
+
+<view wx:if="{{shop && !loading && !error}}" class="detail-action-bar">
+  <button class="favorite-bottom {{shop.is_favorite ? 'favorite-bottom-active' : ''}}" loading="{{favoriteBusy}}" bindtap="toggleFavorite">
+    {{shop.is_favorite ? '♥' : '♡'}}
+  </button>
+  <button
+    class="btn-primary recommend-cta {{shop.is_recommended ? 'recommend-cta-active' : ''}}"
+    loading="{{recommendBusy}}"
+    bindtap="toggleRecommend"
+  >{{shop.is_recommended ? '已推荐 · 取消' : '推荐这家店'}}</button>
+</view>
+
+<view wx:if="{{recommendOpen}}" class="sheet-overlay" bindtap="closeRecommend">
+  <view class="review-sheet" catchtap="stopBubble">
+    <view class="sheet-handle"></view>
+    <view class="review-sheet-head">
+      <view>
+        <text class="sheet-kicker">RECOMMEND</text>
+        <text class="sheet-title">推荐这家店</text>
+      </view>
+      <button class="sheet-close" bindtap="closeRecommend">×</button>
+    </view>
+
+    <text class="field-label">推荐理由</text>
+    <textarea
+      class="review-textarea"
+      value="{{recommendContent}}"
+      maxlength="120"
+      placeholder="菜品、分量、出餐速度、环境都可以写"
+      placeholder-class="review-placeholder"
+      bindinput="handleRecommendInput"
+    />
+    <view class="text-count">{{recommendLength}} / 120</view>
+
+    <button
+      class="btn-primary review-submit"
+      loading="{{recommendSubmitting}}"
+      disabled="{{recommendSubmitting}}"
+      bindtap="submitRecommend"
+    >{{recommendSubmitting ? '正在发布' : '发布推荐'}}</button>
+  </view>
+</view>

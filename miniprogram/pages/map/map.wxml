@@ -1,0 +1,75 @@
+<view class="map-page">
+  <view wx:if="{{loading}}" class="map-loading">
+    <view class="skeleton map-skeleton"></view>
+    <view class="state-box map-state">
+      <text class="state-title">正在整理店铺位置</text>
+      <text class="state-copy">地图会显示校内食堂与周边门店位置。</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{error}}" class="map-error">
+    <view class="state-box">
+      <text class="state-title">地图数据加载失败</text>
+      <text class="state-copy">{{error}}</text>
+      <button class="state-action" bindtap="retry">重新加载</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="map-stage">
+      <map
+        class="campus-map"
+        longitude="{{centerLongitude}}"
+        latitude="{{centerLatitude}}"
+        scale="16"
+        markers="{{markers}}"
+        bindmarkertap="handleMarkerTap"
+      />
+      <view class="map-note">
+        <text class="map-note-title">校园周边</text>
+        <text class="map-note-copy">{{shops.length}} 家门店 · 点击标记查看</text>
+      </view>
+    </view>
+
+    <view class="map-body">
+      <view wx:if="{{selectedShop}}" class="selected-panel">
+        <view class="selected-main">
+          <view class="selected-glyph tone-{{selectedShop.cover_tone}}">{{selectedShop.glyph}}</view>
+          <view class="selected-copy">
+            <text class="selected-name">{{selectedShop.name}}</text>
+            <text class="selected-meta">{{selectedShop.category}}<text wx:if="{{selectedShop.hasPrice}}"> · ¥{{selectedShop.priceLabel}}/人</text> · {{selectedShop.distanceLabel}}</text>
+            <text class="selected-address">{{selectedShop.address}}</text>
+          </view>
+        </view>
+        <view class="selected-actions">
+          <button class="btn-secondary location-button" bindtap="openLocation">打开导航</button>
+          <button class="btn-primary detail-button" bindtap="openDetail">查看详情</button>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <text class="section-title">附近店铺</text>
+          <text class="muted">按步行距离排序</text>
+        </view>
+        <view class="nearby-list">
+          <button
+            wx:for="{{shops}}"
+            wx:key="id"
+            class="nearby-row {{selectedShop.id === item.id ? 'nearby-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="selectShop"
+          >
+            <view class="nearby-index">{{index + 1}}</view>
+            <view class="nearby-copy">
+              <text class="nearby-name">{{item.name}}</text>
+              <text class="nearby-meta">{{item.category}}<text wx:if="{{item.hasPrice}}"> · ¥{{item.priceLabel}}</text> · {{item.distanceLabel}}</text>
+            </view>
+            <text class="nearby-arrow">›</text>
+          </button>
+        </view>
+      </view>
+      <text class="map-disclaimer">校外门店坐标为片区参考值，步行距离为估算，营业信息以到店为准。</text>
+    </view>
+  </block>
+</view>

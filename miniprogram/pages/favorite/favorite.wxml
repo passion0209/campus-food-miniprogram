@@ -1,0 +1,46 @@
+<view class="page no-tab favorite-page">
+  <view class="page-head">
+    <view>
+      <text class="eyebrow">SAVED PLACES</text>
+      <text class="page-title">想去的店</text>
+      <text class="page-subtitle">收藏不是待办清单，是下一次吃饭的备用答案。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!authenticated}}" class="state-box favorite-state">
+    <text class="state-title">登录后查看收藏</text>
+    <text class="state-copy">你的收藏会跟着演示账号保存。</text>
+    <button class="state-action" bindtap="openLogin">去登录</button>
+  </view>
+
+  <view wx:elif="{{loading}}" class="favorite-loading">
+    <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="skeleton favorite-skeleton"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box favorite-state">
+    <text class="state-title">收藏加载失败</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!shops.length}}" class="state-box favorite-state">
+    <text class="state-title">收藏夹还是空的</text>
+    <text class="state-copy">看到感兴趣的店，点一下爱心就会出现在这里。</text>
+    <button class="state-action" bindtap="goShopping">去找店</button>
+  </view>
+
+  <view wx:else class="favorite-list">
+    <view class="favorite-summary">
+      <text>共 {{shops.length}} 家</text>
+      <text>按收藏时间排序</text>
+    </view>
+    <shop-card
+      wx:for="{{shops}}"
+      wx:key="id"
+      shop="{{item}}"
+      action-label="移除"
+      bind:select="openShop"
+      bind:action="removeFavorite"
+    />
+  </view>
+</view>

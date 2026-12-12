@@ -1,0 +1,45 @@
+<view class="page submit-page">
+  <view class="page-head">
+    <text class="eyebrow">RECOMMEND A SHOP</text>
+    <text class="page-title">推荐一家店</text>
+    <text class="page-subtitle">提交后进入待审核，通过后会在对应分类上架。</text>
+  </view>
+
+  <view class="form-panel">
+    <view class="field">
+      <text class="field-label">店铺名称</text>
+      <input class="field-input" value="{{form.name}}" placeholder="例如：锡上鲜花甲粉" data-field="name" bindinput="handleInput" maxlength="30" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">所属分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="selectCategory">
+        <view class="field-picker">{{categories[categoryIndex]}} ›</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">地址 / 位置</text>
+      <input class="field-input" value="{{form.address}}" placeholder="例如：东二门夜市摊位" data-field="address" bindinput="handleInput" maxlength="80" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">标签（逗号分隔，最多 5 个）</text>
+      <input class="field-input" value="{{form.tags}}" placeholder="例如：花甲粉, 蒜蓉, 夜宵" data-field="tags" bindinput="handleInput" maxlength="60" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">店铺介绍</text>
+      <textarea class="field-textarea" value="{{form.description}}" placeholder="口味、招牌菜、分量、出餐速度等都可以写" data-field="description" bindinput="handleInput" maxlength="120" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">距校区约（米）</text>
+      <input class="field-input" type="number" value="{{form.distance}}" data-field="distance" bindinput="handleInput" />
+    </view>
+  </view>
+
+  <button class="btn-primary submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">
+    {{submitting ? '正在提交' : '提交投稿'}}
+  </button>
+</view>

@@ -1,0 +1,179 @@
+.shop-card {
+  margin-bottom: 20rpx;
+  padding: 16rpx;
+  border: 1rpx solid #e5ddd0;
+  border-radius: 14rpx;
+  display: flex;
+  background: #fffdf8;
+  box-shadow: 0 12rpx 32rpx rgba(68, 52, 34, 0.07);
+}
+
+.shop-card-hover {
+  transform: translateY(2rpx);
+  opacity: 0.9;
+}
+
+.shop-visual {
+  width: 166rpx;
+  height: 178rpx;
+  padding: 18rpx;
+  border-radius: 10rpx;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.shop-visual::after {
+  position: absolute;
+  right: -30rpx;
+  bottom: -32rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border: 14rpx solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  content: "";
+}
+
+.tone-clay,
+.tone-ember,
+.tone-tomato {
+  color: #fffaf0;
+  background: #b94c35;
+}
+
+.tone-amber,
+.tone-wheat,
+.tone-saffron {
+  color: #2d271d;
+  background: #d9a244;
+}
+
+.tone-moss,
+.tone-leaf,
+.tone-sage {
+  color: #f8faef;
+  background: #597151;
+}
+
+.tone-sky {
+  color: #233238;
+  background: #a9c5cb;
+}
+
+.shop-glyph {
+  z-index: 1;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 68rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.shop-category {
+  z-index: 1;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.shop-main {
+  min-width: 0;
+  padding: 4rpx 4rpx 2rpx 22rpx;
+  flex: 1;
+}
+
+.shop-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shop-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #29251f;
+  font-size: 31rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.favorite-mark {
+  margin-left: 10rpx;
+  color: #b8452b;
+  font-size: 20rpx;
+  flex-shrink: 0;
+}
+
+.shop-meta {
+  margin-top: 9rpx;
+  display: flex;
+  align-items: baseline;
+  color: #81796c;
+  font-size: 22rpx;
+}
+
+.meta-recommend {
+  color: #b8452b;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.meta-dot {
+  margin: 0 8rpx;
+  color: #c0b5a3;
+}
+
+.tag-row {
+  height: 48rpx;
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8rpx;
+  overflow: hidden;
+}
+
+.tag {
+  display: inline-flex;
+  height: 42rpx;
+  padding: 0 12rpx;
+  border-radius: 6rpx;
+  align-items: center;
+  color: #675f53;
+  background: #f1ebe0;
+  font-size: 19rpx;
+  white-space: nowrap;
+}
+
+.shop-footer {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review-count {
+  color: #9a9081;
+  font-size: 20rpx;
+}
+
+.card-arrow {
+  color: #b8452b;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.card-action {
+  min-height: 50rpx;
+  padding: 0 15rpx;
+  border: 1rpx solid #d8cbbb;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  color: #7a4d3e;
+  background: #fffaf4;
+  font-size: 21rpx;
+}
+

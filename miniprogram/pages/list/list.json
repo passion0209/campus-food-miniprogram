@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "找店",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 120,
+  "usingComponents": {
+    "shop-card": "/components/shop-card/shop-card"
+  }
+}

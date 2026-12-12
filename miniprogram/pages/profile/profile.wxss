@@ -1,0 +1,324 @@
+.profile-page {
+  padding-top: 34rpx;
+}
+
+.guest-panel {
+  margin-top: 18rpx;
+  padding: 58rpx 34rpx 44rpx;
+  border: 1rpx solid #e5ddd0;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fffdf8;
+  box-shadow: 0 18rpx 50rpx rgba(68, 52, 34, 0.08);
+}
+
+.guest-mark {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf2;
+  background: #52664b;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.guest-title {
+  margin-top: 24rpx;
+  color: #29251f;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.guest-copy {
+  max-width: 530rpx;
+  margin-top: 12rpx;
+  color: #7e7567;
+  font-size: 24rpx;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.guest-login {
+  width: 100%;
+  margin-top: 32rpx;
+}
+
+.guest-note {
+  margin-top: 18rpx;
+  color: #8a8172;
+  font-size: 21rpx;
+}
+
+.profile-loading {
+  margin-top: 12rpx;
+}
+
+.profile-card-skeleton {
+  height: 300rpx;
+  border-radius: 16rpx;
+}
+
+.profile-line {
+  width: 70%;
+  height: 34rpx;
+  margin-top: 24rpx;
+  border-radius: 7rpx;
+}
+
+.profile-list-skeleton {
+  height: 250rpx;
+  margin-top: 24rpx;
+  border-radius: 14rpx;
+}
+
+.profile-state {
+  margin-top: 18rpx;
+}
+
+.profile-card {
+  padding: 26rpx;
+  border-radius: 16rpx;
+  color: #f9f5ea;
+  background: #332923;
+  box-shadow: 0 22rpx 52rpx rgba(76, 46, 31, 0.15);
+}
+
+.profile-main {
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 98rpx;
+  height: 98rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #29251f;
+  background: #e6cda7;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-copy {
+  min-width: 0;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.profile-name {
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.profile-id {
+  margin-top: 5rpx;
+  color: #bdb0a2;
+  font-size: 21rpx;
+}
+
+.profile-badge {
+  padding: 8rpx 13rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 7rpx;
+  color: #e6cda7;
+  font-size: 19rpx;
+  flex-shrink: 0;
+}
+
+.profile-stats {
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.13);
+  display: flex;
+  align-items: center;
+}
+
+.stat-item {
+  min-height: 82rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.stat-value {
+  color: #f9f5ea;
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.stat-label {
+  margin-top: 2rpx;
+  color: #bdb0a2;
+  font-size: 20rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.profile-links {
+  margin-top: 24rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid #e5ddd0;
+  border-radius: 13rpx;
+  background: #fffdf8;
+}
+
+.profile-link {
+  width: 100%;
+  min-height: 112rpx;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.profile-link-static {
+  display: flex;
+}
+
+.link-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 26rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.link-icon-favorite {
+  color: #b8452b;
+  background: #f5dfd8;
+}
+
+.link-icon-review {
+  color: #52664b;
+  background: #e4eadf;
+}
+
+.link-copy {
+  min-width: 0;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.link-title {
+  color: #29251f;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.link-subtitle {
+  margin-top: 3rpx;
+  color: #8a8172;
+  font-size: 20rpx;
+}
+
+.link-arrow {
+  color: #b8452b;
+  font-family: serif;
+  font-size: 38rpx;
+}
+
+.my-review-list {
+  border-top: 1rpx solid #ded4c5;
+}
+
+.my-review {
+  padding: 24rpx 2rpx;
+  border-bottom: 1rpx solid #e5ddd0;
+}
+
+.my-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shop-link {
+  min-height: 52rpx;
+  display: flex;
+  align-items: center;
+  color: #29251f;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.my-review-rating {
+  color: #ad6f1f;
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.my-review-content {
+  display: block;
+  margin-top: 10rpx;
+  color: #514a40;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.my-review-footer {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.my-review-date {
+  color: #9a9081;
+  font-size: 20rpx;
+}
+
+.delete-review {
+  min-height: 54rpx;
+  padding: 0 8rpx;
+  display: flex;
+  align-items: center;
+  color: #a9342b;
+  font-size: 21rpx;
+}
+
+.review-empty {
+  margin-top: 4rpx;
+}
+
+.logout-button {
+  margin-top: 30rpx;
+  color: #8f2e1d;
+}
+
+.profile-disclaimer {
+  display: block;
+  padding: 26rpx 0 8rpx;
+  color: #9a9081;
+  font-size: 20rpx;
+  line-height: 1.6;
+  text-align: center;
+}

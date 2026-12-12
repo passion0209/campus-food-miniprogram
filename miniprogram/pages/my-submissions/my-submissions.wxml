@@ -1,0 +1,42 @@
+<view class="page submissions-page">
+  <view class="page-head">
+    <text class="eyebrow">MY SUBMISSIONS</text>
+    <text class="page-title">我的投稿</text>
+    <text class="page-subtitle">投稿通过审核后，会在对应分类上架展示。</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="submissions-loading">
+    <view class="skeleton submission-skeleton"></view>
+    <view class="skeleton submission-skeleton"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-title">加载失败</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!submissions.length}}" class="state-box">
+    <text class="state-title">还没有投稿</text>
+    <text class="state-copy">发现周边好吃的店，欢迎投稿推荐。</text>
+    <button class="state-action" bindtap="goSubmit">去推荐一家店</button>
+  </view>
+
+  <view wx:else class="submission-list">
+    <view wx:for="{{submissions}}" wx:key="id" class="submission-card">
+      <view class="submission-head">
+        <text class="submission-name">{{item.name}}</text>
+        <text class="status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="submission-meta">
+        <text class="meta-cat">{{item.category}}</text>
+        <text class="meta-date">{{item.dateLabel}}</text>
+      </view>
+      <text class="submission-address">{{item.address}}</text>
+      <text class="submission-desc">{{item.description}}</text>
+      <view wx:if="{{item.tags.length}}" class="tag-row">
+        <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

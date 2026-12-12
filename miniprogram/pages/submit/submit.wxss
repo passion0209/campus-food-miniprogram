@@ -1,0 +1,84 @@
+.submit-page {
+  padding: 32rpx 28rpx 60rpx;
+}
+
+.page-head {
+  margin-bottom: 28rpx;
+}
+
+.eyebrow {
+  display: block;
+  color: #b8452b;
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+}
+
+.page-title {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #29251f;
+}
+
+.page-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  color: #81796c;
+  font-size: 24rpx;
+}
+
+.form-panel {
+  padding: 24rpx;
+  border: 1rpx solid #e5ddd0;
+  border-radius: 16rpx;
+  background: #fffdf8;
+}
+
+.field {
+  margin-bottom: 26rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #514a40;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.field-input {
+  height: 80rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #d8cdbd;
+  border-radius: 10rpx;
+  background: #fff;
+  font-size: 26rpx;
+}
+
+.field-picker {
+  height: 80rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #d8cdbd;
+  border-radius: 10rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #29251f;
+}
+
+.field-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #d8cdbd;
+  border-radius: 10rpx;
+  background: #fff;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  margin-top: 36rpx;
+}

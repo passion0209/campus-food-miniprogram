@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "校园觅食",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "shop-card": "/components/shop-card/shop-card"
+  }
+}
+

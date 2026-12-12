@@ -1,0 +1,171 @@
+<view class="page home-page">
+  <view class="intro">
+    <view class="intro-copy">
+      <text class="eyebrow">CAMPUS BITES · 杭师大仓前校区周边</text>
+      <text class="page-title">下课，去哪吃？</text>
+      <text class="page-subtitle">先看真实距离与预算，再做决定。</text>
+    </view>
+    <button class="map-shortcut" bindtap="goMap" aria-label="地图找店">
+      <icon type="search" size="19" color="#52664b"></icon>
+      <text>地图</text>
+    </button>
+  </view>
+
+  <view class="search-row">
+    <icon type="search" size="18" color="#81796c"></icon>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜店名或想吃的味道"
+      placeholder-class="search-placeholder"
+      confirm-type="search"
+      bindinput="handleKeywordInput"
+      bindconfirm="submitSearch"
+    />
+    <button class="search-submit" bindtap="submitSearch">找店</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="home-loading">
+    <view class="skeleton loading-title"></view>
+    <view class="skeleton loading-card"></view>
+    <view class="skeleton loading-line"></view>
+    <view class="skeleton loading-line short"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box home-state">
+    <text class="state-title">暂时没连上后端</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <scroll-view class="category-strip" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="category-track">
+        <button
+          wx:for="{{home.categories}}"
+          wx:key="category"
+          class="category-chip"
+          data-category="{{item.category}}"
+          bindtap="selectCategory"
+        >{{item.category}} · {{item.count}}</button>
+        <button class="category-chip all-chip" bindtap="goList">全部店铺 ›</button>
+      </view>
+    </scroll-view>
+
+    <view class="feast-card" wx:if="{{home.recommendations.length}}">
+      <view class="feast-visual tone-{{home.recommendations[0].cover_tone}}">
+        <text class="feast-glyph">{{home.recommendations[0].glyph}}</text>
+        <text class="feast-label">今日推荐</text>
+      </view>
+      <view class="feast-body">
+        <text class="feast-kicker">不知道吃什么，就从这家开始</text>
+        <text class="feast-title">{{home.recommendations[0].name}}</text>
+        <text class="feast-reason">{{home.recommendations[0].reason}}</text>
+        <view class="feast-footer">
+          <view wx:if="{{home.recommendations[0].hasPrice}}">
+            <text class="feast-price">¥{{home.recommendations[0].priceLabel}}</text>
+            <text class="feast-price-unit"> / 人</text>
+          </view>
+          <button
+            class="feast-button"
+            data-id="{{home.recommendations[0].id}}"
+            bindtap="openShopDirect"
+          >去看看</button>
+        </view>
+      </view>
+    </view>
+
+    <button class="picker-banner" bindtap="openRecommend">
+      <view class="picker-icon">选</view>
+      <view class="picker-copy">
+        <text class="picker-title">选择困难？帮你挑一餐</text>
+        <text class="picker-subtitle">按预算和口味，3 秒给出 3 家</text>
+      </view>
+      <text class="picker-arrow">›</text>
+    </button>
+
+    <view class="section hot-section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">附近精选</text>
+          <text class="hot-note">校内食堂与周边门店</text>
+        </view>
+        <button class="section-link" bindtap="goList">全部</button>
+      </view>
+      <shop-card
+        wx:for="{{home.hot_shops}}"
+        wx:key="id"
+        shop="{{item}}"
+        bind:select="openShop"
+      />
+    </view>
+
+    <view class="map-banner" bindtap="goMap">
+      <view>
+        <text class="map-banner-title">周末想逛远一点？</text>
+        <text class="map-banner-copy">在地图上看看校园周边店铺分布</text>
+      </view>
+      <view class="map-arrow">↗</view>
+    </view>
+  </block>
+</view>
+
+<view wx:if="{{recommendOpen}}" class="sheet-overlay" bindtap="closeRecommend">
+  <view class="recommend-sheet" catchtap="stopBubble">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <view>
+        <text class="sheet-kicker">RULE-BASED PICK</text>
+        <text class="sheet-title">今天吃哪家</text>
+      </view>
+      <button class="sheet-close" bindtap="closeRecommend">×</button>
+    </view>
+
+    <text class="field-label">这餐预算</text>
+    <view class="option-row">
+      <button
+        wx:for="{{budgetOptions}}"
+        wx:key="*this"
+        class="option-chip {{selectedBudget === item ? 'option-active' : ''}}"
+        data-value="{{item}}"
+        bindtap="selectBudget"
+      >¥{{item}}</button>
+    </view>
+
+    <text class="field-label">今天口味</text>
+    <view class="option-row wrap-row">
+      <button
+        wx:for="{{tasteOptions}}"
+        wx:key="*this"
+        class="option-chip {{selectedTaste === item ? 'option-active' : ''}}"
+        data-value="{{item}}"
+        bindtap="selectTaste"
+      >{{item}}</button>
+    </view>
+
+    <button
+      class="btn-primary recommend-submit"
+      loading="{{recommendLoading}}"
+      disabled="{{recommendLoading}}"
+      bindtap="requestRecommendation"
+    >{{recommendLoading ? '正在按规则筛选' : '帮我选 3 家'}}</button>
+
+    <view wx:if="{{recommendations.length}}" class="recommend-results">
+      <view
+        wx:for="{{recommendations}}"
+        wx:key="id"
+        class="result-row"
+        data-id="{{item.id}}"
+        bindtap="openShopDirect"
+      >
+        <view class="result-glyph tone-{{item.cover_tone}}">{{item.glyph}}</view>
+        <view class="result-copy">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-reason">{{item.reason}}</text>
+        </view>
+        <text class="result-price" wx:if="{{item.hasPrice}}">¥{{item.priceLabel}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

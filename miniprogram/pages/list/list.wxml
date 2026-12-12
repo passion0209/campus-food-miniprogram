@@ -1,0 +1,134 @@
+<view class="page list-page">
+  <view class="page-head list-head">
+    <view>
+      <text class="eyebrow">CAMPUS BITES</text>
+      <text class="page-title">找一家合适的</text>
+      <text class="page-subtitle">按距离、预算和口味快速缩小范围</text>
+    </view>
+    <button class="map-button" bindtap="goMap" aria-label="地图找店">
+      <icon type="search" size="18" color="#52664b"></icon>
+      <text>地图</text>
+    </button>
+  </view>
+
+  <view class="search-row">
+    <icon type="search" size="17" color="#81796c"></icon>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜店名、菜品或味道"
+      placeholder-class="search-placeholder"
+      confirm-type="search"
+      bindinput="handleKeywordInput"
+      bindconfirm="submitSearch"
+    />
+    <button class="search-submit" bindtap="submitSearch">搜索</button>
+  </view>
+
+  <scroll-view class="category-strip" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="category-track">
+      <button
+        class="category-chip {{category === '全部' ? 'category-active' : ''}}"
+        data-category="全部"
+        bindtap="selectCategory"
+      >全部</button>
+      <button
+        wx:for="{{categories}}"
+        wx:key="category"
+        class="category-chip {{category === item.category ? 'category-active' : ''}}"
+        data-category="{{item.category}}"
+        bindtap="selectCategory"
+      >{{item.category}}</button>
+    </view>
+  </scroll-view>
+
+  <view class="control-row">
+    <scroll-view class="sort-strip" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="sort-track">
+        <button
+          wx:for="{{sortOptions}}"
+          wx:key="value"
+          class="sort-chip {{sort === item.value ? 'sort-active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="selectSort"
+        >{{item.label}}</button>
+      </view>
+    </scroll-view>
+    <button class="filter-button {{filterCount ? 'filter-active' : ''}}" bindtap="openFilter">
+      <text>筛选</text>
+      <text wx:if="{{filterCount}}" class="filter-badge">{{filterCount}}</text>
+    </button>
+  </view>
+
+  <view class="result-note" wx:if="{{!loading && !error}}">
+    <text>找到 {{total}} 家店铺</text>
+    <button wx:if="{{keyword || category !== '全部' || filterCount}}" class="clear-link" bindtap="clearAll">清除条件</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="list-loading">
+    <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="skeleton list-skeleton"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box list-state">
+    <text class="state-title">店铺加载失败</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!shops.length}}" class="state-box list-state">
+    <text class="state-title">没有找到合适的店</text>
+    <text class="state-copy">换一个关键词，或把价格和距离条件放宽一些。</text>
+    <button class="state-action" bindtap="clearAll">查看全部店铺</button>
+  </view>
+
+  <view wx:else class="shop-list">
+    <shop-card
+      wx:for="{{shops}}"
+      wx:key="id"
+      shop="{{item}}"
+      bind:select="openShop"
+    />
+    <view wx:if="{{loadingMore}}" class="load-more">正在加载更多店铺</view>
+    <view wx:elif="{{!hasMore && shops.length > 3}}" class="load-more">已经看到全部结果</view>
+  </view>
+</view>
+
+<view wx:if="{{filterOpen}}" class="sheet-overlay" bindtap="closeFilter">
+  <view class="filter-sheet" catchtap="stopBubble">
+    <view class="sheet-handle"></view>
+    <view class="filter-head">
+      <view>
+        <text class="filter-kicker">NARROW RESULTS</text>
+        <text class="filter-title">筛得更准一点</text>
+      </view>
+      <button class="filter-close" bindtap="closeFilter">×</button>
+    </view>
+
+    <text class="filter-label">人均预算</text>
+    <view class="filter-options">
+      <button
+        wx:for="{{priceOptions}}"
+        wx:key="label"
+        class="filter-chip {{draftPriceIndex === index ? 'filter-chip-active' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectDraftPrice"
+      >{{item.label}}</button>
+    </view>
+
+    <text class="filter-label">步行距离</text>
+    <view class="filter-options">
+      <button
+        wx:for="{{distanceOptions}}"
+        wx:key="label"
+        class="filter-chip {{draftDistanceIndex === index ? 'filter-chip-active' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectDraftDistance"
+      >{{item.label}}</button>
+    </view>
+
+    <view class="filter-actions">
+      <button class="btn-ghost filter-reset" bindtap="resetFilter">重置</button>
+      <button class="btn-primary filter-apply" bindtap="applyFilter">查看结果</button>
+    </view>
+  </view>
+</view>

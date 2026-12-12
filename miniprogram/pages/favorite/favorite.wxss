@@ -1,0 +1,26 @@
+.favorite-page {
+  padding-top: 34rpx;
+}
+
+.favorite-state {
+  margin-top: 18rpx;
+}
+
+.favorite-loading {
+  margin-top: 12rpx;
+}
+
+.favorite-skeleton {
+  height: 214rpx;
+  margin-bottom: 20rpx;
+  border-radius: 14rpx;
+}
+
+.favorite-summary {
+  min-height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8a8172;
+  font-size: 21rpx;
+}

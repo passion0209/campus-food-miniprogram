@@ -1,0 +1,88 @@
+<view class="login-page">
+  <view class="login-brand">
+    <view class="brand-mark">食</view>
+    <view class="brand-copy">
+      <text class="brand-kicker">CAMPUS BITES</text>
+      <text class="brand-name">校园觅食</text>
+    </view>
+  </view>
+
+  <view class="login-intro">
+    <text class="login-title">{{mode === 'login' ? '欢迎回来' : '建立你的食客档案'}}</text>
+    <text class="login-copy">登录用于收藏、推荐与投稿，浏览店铺无需账号。</text>
+  </view>
+
+  <view class="mode-switch">
+    <button
+      class="mode-button {{mode === 'login' ? 'mode-active' : ''}}"
+      data-mode="login"
+      bindtap="switchMode"
+    >登录</button>
+    <button
+      class="mode-button {{mode === 'register' ? 'mode-active' : ''}}"
+      data-mode="register"
+      bindtap="switchMode"
+    >注册</button>
+  </view>
+
+  <view class="login-form">
+    <view wx:if="{{mode === 'register'}}" class="form-field">
+      <text class="field-label">昵称</text>
+      <input
+        class="field-input"
+        value="{{nickname}}"
+        maxlength="16"
+        placeholder="例如：小满"
+        placeholder-class="field-placeholder"
+        bindinput="handleNickname"
+      />
+    </view>
+
+    <view class="form-field">
+      <text class="field-label">学号</text>
+      <input
+        class="field-input"
+        value="{{studentId}}"
+        maxlength="20"
+        placeholder="4-20 位字母或数字"
+        placeholder-class="field-placeholder"
+        bindinput="handleStudentId"
+      />
+    </view>
+
+    <view class="form-field">
+      <text class="field-label">密码</text>
+      <input
+        class="field-input"
+        value="{{password}}"
+        password
+        maxlength="32"
+        placeholder="6-32 位"
+        placeholder-class="field-placeholder"
+        confirm-type="done"
+        bindinput="handlePassword"
+        bindconfirm="submit"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="form-error">{{error}}</view>
+
+    <button
+      class="btn-primary login-submit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submit"
+    >{{submitting ? '请稍候' : (mode === 'login' ? '登录' : '注册并登录')}}</button>
+  </view>
+
+  <button wx:if="{{mode === 'login'}}" class="demo-account" bindtap="fillDemoAccount">
+    <view>
+      <text class="demo-title">课程演示账号</text>
+      <text class="demo-copy">20240001 / 123456</text>
+    </view>
+    <text class="demo-fill">填入</text>
+  </button>
+
+  <button class="guest-browse" bindtap="goHome">先随便看看</button>
+  <text class="login-note">本作品的账号仅用于课程演示，请勿填写真实密码。</text>
+</view>

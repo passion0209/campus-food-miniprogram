@@ -1,0 +1,276 @@
+page {
+  --canvas: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-strong: #ffffff;
+  --ink: #29251f;
+  --muted: #7e7567;
+  --line: #e5ddd0;
+  --accent: #b8452b;
+  --accent-dark: #8f2e1d;
+  --leaf: #52664b;
+  --leaf-soft: #e4eadf;
+  --gold: #c48a32;
+  --danger: #a9342b;
+  --shadow: 0 18rpx 50rpx rgba(68, 52, 34, 0.08);
+  min-height: 100%;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+scroll-view,
+map {
+  box-sizing: border-box;
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  line-height: 1.2;
+  border-radius: 0;
+  background: transparent;
+  font-size: inherit;
+  color: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+input,
+textarea {
+  color: var(--ink);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx calc(148rpx + env(safe-area-inset-bottom));
+}
+
+.page.no-tab {
+  padding-bottom: calc(44rpx + env(safe-area-inset-bottom));
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8rpx;
+  color: var(--accent);
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.page-title {
+  display: block;
+  color: var(--ink);
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 52rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  line-height: 1.15;
+}
+
+.page-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  color: var(--muted);
+  font-size: 25rpx;
+}
+
+.section {
+  margin-top: 40rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.section-link {
+  min-height: 64rpx;
+  padding: 0 8rpx;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1rpx solid rgba(229, 221, 208, 0.86);
+  border-radius: 14rpx;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  min-height: 88rpx;
+  padding: 0 30rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.btn-primary {
+  color: #fffaf2;
+  background: var(--accent);
+}
+
+.btn-primary[disabled] {
+  color: rgba(255, 250, 242, 0.7);
+  background: #c98a7c;
+}
+
+.btn-secondary {
+  color: var(--leaf);
+  background: var(--leaf-soft);
+}
+
+.btn-ghost {
+  min-height: 72rpx;
+  color: var(--ink);
+  border: 1rpx solid var(--line);
+  background: var(--surface);
+}
+
+.icon-btn {
+  width: 76rpx;
+  height: 76rpx;
+  padding: 0;
+  border: 1rpx solid var(--line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.tag {
+  display: inline-flex;
+  min-height: 48rpx;
+  padding: 0 16rpx;
+  border-radius: 8rpx;
+  align-items: center;
+  color: #675f53;
+  background: #f0ebe1;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.tag-accent {
+  color: var(--accent-dark);
+  background: #f5dfd8;
+}
+
+.tag-leaf {
+  color: #42543c;
+  background: var(--leaf-soft);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+}
+
+.state-box {
+  min-height: 260rpx;
+  padding: 44rpx 30rpx;
+  border: 1rpx dashed #d6c9b7;
+  border-radius: 14rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 253, 248, 0.62);
+}
+
+.state-title {
+  margin-bottom: 10rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.state-copy {
+  max-width: 480rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.state-action {
+  min-height: 72rpx;
+  margin-top: 24rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid var(--accent);
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.skeleton {
+  overflow: hidden;
+  position: relative;
+  background: #ede6da;
+}
+
+.skeleton::after {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 1.3s infinite;
+  content: "";
+}
+
+.safe-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+@keyframes shimmer {
+  100% {
+    left: 120%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+

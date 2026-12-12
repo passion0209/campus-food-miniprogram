@@ -1,0 +1,525 @@
+.home-page {
+  padding-top: 34rpx;
+}
+
+.intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.intro-copy {
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.map-shortcut {
+  width: 92rpx;
+  height: 92rpx;
+  margin-top: 12rpx;
+  border: 1rpx solid #ddd3c5;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #52664b;
+  background: #fffdf8;
+  font-size: 20rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.search-row {
+  height: 94rpx;
+  margin-top: 30rpx;
+  padding: 0 10rpx 0 24rpx;
+  border: 1rpx solid #e0d7c9;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  background: #fffdf8;
+  box-shadow: 0 16rpx 36rpx rgba(68, 52, 34, 0.06);
+}
+
+.search-input {
+  height: 90rpx;
+  padding: 0 18rpx;
+  color: #29251f;
+  font-size: 27rpx;
+  flex: 1;
+}
+
+.search-placeholder {
+  color: #a59b8b;
+}
+
+.search-submit {
+  width: 106rpx;
+  height: 70rpx;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf2;
+  background: #29251f;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.home-loading {
+  margin-top: 38rpx;
+}
+
+.loading-title {
+  width: 260rpx;
+  height: 52rpx;
+  border-radius: 8rpx;
+}
+
+.loading-card {
+  height: 298rpx;
+  margin-top: 28rpx;
+  border-radius: 14rpx;
+}
+
+.loading-line {
+  width: 100%;
+  height: 28rpx;
+  margin-top: 22rpx;
+  border-radius: 8rpx;
+}
+
+.loading-line.short {
+  width: 62%;
+}
+
+.home-state {
+  margin-top: 38rpx;
+}
+
+.category-strip {
+  width: calc(100% + 56rpx);
+  margin: 26rpx -28rpx 0;
+  white-space: nowrap;
+}
+
+.category-track {
+  padding: 0 28rpx;
+  display: inline-flex;
+  gap: 12rpx;
+}
+
+.category-chip {
+  min-width: 100rpx;
+  height: 64rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid #ddd3c5;
+  border-radius: 9rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #655d51;
+  background: #fffdf8;
+  font-size: 23rpx;
+}
+
+.all-chip {
+  color: #fff9f0;
+  background: #52664b;
+}
+
+.feast-card {
+  min-height: 330rpx;
+  margin-top: 30rpx;
+  border-radius: 14rpx;
+  display: flex;
+  overflow: hidden;
+  color: #fff8ee;
+  background: #332923;
+  box-shadow: 0 24rpx 50rpx rgba(76, 46, 31, 0.16);
+}
+
+.feast-visual {
+  width: 186rpx;
+  padding: 26rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.feast-visual.tone-clay,
+.feast-visual.tone-ember,
+.feast-visual.tone-tomato {
+  background: #b8452b;
+}
+
+.feast-visual.tone-amber,
+.feast-visual.tone-wheat,
+.feast-visual.tone-saffron {
+  color: #29251f;
+  background: #d9a244;
+}
+
+.feast-visual.tone-moss,
+.feast-visual.tone-leaf,
+.feast-visual.tone-sage {
+  background: #52664b;
+}
+
+.feast-visual.tone-sky {
+  color: #29251f;
+  background: #a9c5cb;
+}
+
+.feast-glyph {
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 112rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.feast-label {
+  font-size: 21rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.feast-body {
+  min-width: 0;
+  padding: 34rpx 28rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.feast-kicker {
+  color: #cab9a8;
+  font-size: 21rpx;
+}
+
+.feast-title {
+  margin-top: 13rpx;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 42rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.feast-reason {
+  margin-top: 12rpx;
+  color: #d8ccbe;
+  font-size: 23rpx;
+}
+
+.feast-footer {
+  margin-top: auto;
+  padding-top: 24rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.feast-price {
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.feast-price-unit {
+  color: #bdae9f;
+  font-size: 21rpx;
+}
+
+.feast-button {
+  min-width: 124rpx;
+  height: 68rpx;
+  padding: 0 20rpx;
+  border-radius: 9rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #29251f;
+  background: #f4e6cf;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.picker-banner {
+  width: 100%;
+  min-height: 118rpx;
+  margin-top: 20rpx;
+  padding: 20rpx 22rpx;
+  border: 1rpx solid #ddd3c5;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background: #f1e8d9;
+}
+
+.picker-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf2;
+  background: #b8452b;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.picker-copy {
+  min-width: 0;
+  margin-left: 18rpx;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.picker-title {
+  color: #29251f;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.picker-subtitle {
+  margin-top: 4rpx;
+  color: #7e7567;
+  font-size: 22rpx;
+}
+
+.picker-arrow {
+  color: #7e7567;
+  font-family: serif;
+  font-size: 42rpx;
+}
+
+.hot-section {
+  margin-top: 42rpx;
+}
+
+.hot-note {
+  display: block;
+  margin-top: 5rpx;
+  color: #8c8273;
+  font-size: 21rpx;
+}
+
+.map-banner {
+  min-height: 150rpx;
+  margin-top: 26rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f8f4e9;
+  background: #52664b;
+}
+
+.map-banner-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.map-banner-copy {
+  display: block;
+  margin-top: 8rpx;
+  color: #dbe3d7;
+  font-size: 22rpx;
+}
+
+.map-arrow {
+  width: 64rpx;
+  height: 64rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.sheet-overlay {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(35, 29, 24, 0.46);
+}
+
+.recommend-sheet {
+  width: 100%;
+  max-height: 88vh;
+  padding: 14rpx 30rpx calc(32rpx + env(safe-area-inset-bottom));
+  border-radius: 24rpx 24rpx 0 0;
+  overflow-y: auto;
+  background: #f7f3ea;
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 7rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 99rpx;
+  background: #c6bbaa;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sheet-kicker {
+  display: block;
+  color: #b8452b;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.sheet-title {
+  display: block;
+  margin-top: 5rpx;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.sheet-close {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7e7567;
+  font-family: serif;
+  font-size: 48rpx;
+}
+
+.field-label {
+  display: block;
+  margin-top: 26rpx;
+  color: #6b6255;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.option-row {
+  margin-top: 12rpx;
+  display: flex;
+  gap: 12rpx;
+}
+
+.wrap-row {
+  flex-wrap: wrap;
+}
+
+.option-chip {
+  min-width: 118rpx;
+  height: 70rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #d8cdbd;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5f574c;
+  background: #fffdf8;
+  font-size: 24rpx;
+}
+
+.option-active {
+  color: #fffaf2;
+  border-color: #b8452b;
+  background: #b8452b;
+}
+
+.recommend-submit {
+  margin-top: 28rpx;
+}
+
+.recommend-results {
+  margin-top: 24rpx;
+  border-top: 1rpx solid #ded4c5;
+}
+
+.result-row {
+  min-height: 118rpx;
+  border-bottom: 1rpx solid #ded4c5;
+  display: flex;
+  align-items: center;
+}
+
+.result-glyph {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf2;
+  background: #52664b;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.result-glyph.tone-amber,
+.result-glyph.tone-wheat,
+.result-glyph.tone-saffron {
+  color: #29251f;
+  background: #d9a244;
+}
+
+.result-glyph.tone-clay,
+.result-glyph.tone-ember,
+.result-glyph.tone-tomato {
+  background: #b8452b;
+}
+
+.result-copy {
+  min-width: 0;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.result-name {
+  color: #29251f;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.result-reason {
+  margin-top: 4rpx;
+  overflow: hidden;
+  color: #7e7567;
+  font-size: 21rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-price {
+  margin-left: 12rpx;
+  color: #8f2e1d;
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+

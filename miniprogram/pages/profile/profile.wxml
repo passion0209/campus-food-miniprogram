@@ -1,0 +1,112 @@
+<view class="page profile-page">
+  <view class="page-head">
+    <view>
+      <text class="eyebrow">MY CAMPUS BITES</text>
+      <text class="page-title">我的觅食记录</text>
+      <text class="page-subtitle">收藏想吃的，推荐吃过的。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!authenticated}}" class="guest-panel">
+    <view class="guest-mark">食</view>
+    <text class="guest-title">登录后继续</text>
+    <text class="guest-copy">收藏店铺、写下推荐，并在不同设备上保留你的记录。</text>
+    <button class="btn-primary guest-login" bindtap="openLogin">登录 / 注册</button>
+    <text class="guest-note">演示账号：20240001 / 123456</text>
+  </view>
+
+  <view wx:elif="{{loading}}" class="profile-loading">
+    <view class="skeleton profile-card-skeleton"></view>
+    <view class="skeleton profile-line"></view>
+    <view class="skeleton profile-list-skeleton"></view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box profile-state">
+    <text class="state-title">个人信息加载失败</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="state-action" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="profile-card">
+      <view class="profile-main">
+        <view class="profile-avatar">{{avatarText}}</view>
+        <view class="profile-copy">
+          <text class="profile-name">{{user.nickname}}</text>
+          <text class="profile-id">学号 {{user.student_id}}</text>
+        </view>
+        <text class="profile-badge">校园食客</text>
+      </view>
+      <view class="profile-stats">
+        <button class="stat-item" bindtap="openFavorites">
+          <text class="stat-value">{{stats.favorite_count}}</text>
+          <text class="stat-label">收藏店铺</text>
+        </button>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.recommend_count}}</text>
+          <text class="stat-label">发出推荐</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="profile-links">
+      <button class="profile-link" bindtap="openFavorites">
+        <view class="link-icon link-icon-favorite">♥</view>
+        <view class="link-copy">
+          <text class="link-title">我的收藏</text>
+          <text class="link-subtitle">稍后想去的店都放在这里</text>
+        </view>
+        <text class="link-arrow">›</text>
+      </button>
+      <view class="divider"></view>
+      <button class="profile-link" bindtap="goSubmit">
+        <view class="link-icon link-icon-review">荐</view>
+        <view class="link-copy">
+          <text class="link-title">推荐一家店</text>
+          <text class="link-subtitle">发现好吃的，投稿等审核后上架</text>
+        </view>
+        <text class="link-arrow">›</text>
+      </button>
+      <view class="divider"></view>
+      <button class="profile-link" bindtap="goMySubmissions">
+        <view class="link-icon link-icon-favorite">稿</view>
+        <view class="link-copy">
+          <text class="link-title">我的投稿</text>
+          <text class="link-subtitle">查看投稿审核状态</text>
+        </view>
+        <text class="link-arrow">›</text>
+      </button>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">最近推荐</text>
+        <text class="muted">{{recommends.length}} 条</text>
+      </view>
+
+      <view wx:if="{{recommends.length}}" class="my-review-list">
+        <view wx:for="{{recommends}}" wx:key="id" class="my-review">
+          <view class="my-review-head">
+            <button class="shop-link" data-shop-id="{{item.shop_id}}" bindtap="openShop">
+              {{item.shop_name}}
+            </button>
+            <text class="my-review-rating">♥ 已推荐</text>
+          </view>
+          <text class="my-review-content">{{item.reason}}</text>
+          <view class="my-review-footer">
+            <text class="my-review-date">{{item.dateLabel}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="state-box review-empty">
+        <text class="state-title">还没有推荐过店铺</text>
+        <text class="state-copy">吃过一家店后，在详情页写下推荐理由。</text>
+      </view>
+    </view>
+
+    <button class="btn-ghost logout-button" bindtap="logout">退出登录</button>
+    <text class="profile-disclaimer">店铺信息来自公开渠道与同学投稿整理，推荐与理由由用户真实提交后生成。</text>
+  </block>
+</view>
