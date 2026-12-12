@@ -91,7 +91,7 @@
             <button class="shop-link" data-shop-id="{{item.shop_id}}" bindtap="openShop">
               {{item.shop_name}}
             </button>
-            <text class="my-review-rating">♥ 已推荐</text>
+            <text class="my-recommend-badge">♥ 已推荐</text>
           </view>
           <text class="my-review-content">{{item.reason}}</text>
           <view class="my-review-footer">

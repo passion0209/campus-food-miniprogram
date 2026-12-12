@@ -269,7 +269,7 @@
   font-weight: 800;
 }
 
-.my-review-rating {
+.my-recommend-badge {
   color: #ad6f1f;
   font-family: "DIN Alternate", sans-serif;
   font-size: 23rpx;
