@@ -16,3 +16,6 @@ Thumbs.db
 *.zip
 work/
 project.private.config.json
+
+# Office / WPS 打开时生成的临时锁文件
+~$*
