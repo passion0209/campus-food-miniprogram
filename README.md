@@ -84,7 +84,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ## 导入小程序
 
 1. 打开微信开发者工具，导入 `miniprogram` 目录。
-2. 本地演示可暂时使用 `project.config.json` 中的 `touristappid`。如需预览、真机调试或上传，请改成自己的小程序 AppID。
+2. 项目已配置真实小程序 AppID（见 `project.config.json`）；本地调试可保持 `urlCheck: false`，预览、真机或上传前确认工具登录账号与小程序主体一致。
 3. `miniprogram/utils/config.js` 默认请求 `http://127.0.0.1:8000`。
 4. 微信开发者工具本地联调时，在“详情 -> 本地设置”勾选“不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书”。该选项只用于开发。
 5. 真机调试时，将 `BASE_URL` 改为电脑局域网地址，例如 `http://192.168.1.20:8000`，并确认手机与电脑在同一网络。
